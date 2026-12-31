@@ -127,7 +127,6 @@ budget/
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `ADMIN_ACCESS_CODE` | `council2026` | Access code for admin panel |
-| `SESSION_SECRET` | _(none)_ | Strengthens admin session signing. Recommended in production; generate with `openssl rand -base64 32`. Changing it signs everyone out |
 
 ## Budget Data
 
