@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { verifyAccessCode, getSessionToken, verifySession } from "@/lib/auth";
+import {
+  SESSION_MAX_AGE_SECONDS,
+  verifyAccessCode,
+  getSessionToken,
+  verifySession,
+} from "@/lib/auth";
 import { addLog } from "@/lib/db";
 import logger from "@/lib/logger";
 
@@ -26,7 +31,7 @@ export async function POST(req: NextRequest) {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: 60 * 60 * 8, // 8 hours
+      maxAge: SESSION_MAX_AGE_SECONDS,
       path: "/",
     });
 
